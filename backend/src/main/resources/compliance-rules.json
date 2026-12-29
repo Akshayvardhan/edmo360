@@ -1,0 +1,67 @@
+{
+  "limits": {
+    "GOOGLE_SEARCH": { "headline": 30, "primaryText": 90, "description": 90, "callToAction": 25 },
+    "META_ADS": { "headline": 40, "primaryText": 125, "description": 30, "callToAction": 25 },
+    "LINKEDIN_ADS": { "headline": 70, "primaryText": 150, "description": 100, "callToAction": 25 },
+    "RETARGETING": { "headline": 30, "primaryText": 90, "description": 90, "callToAction": 25 },
+    "EMAIL": { "headline": 60, "primaryText": 1200, "description": 100, "callToAction": 25 },
+    "ORGANIC_SOCIAL": { "headline": 70, "primaryText": 500, "description": 150, "callToAction": 25 },
+    "LANDING_PAGE": { "headline": 90, "primaryText": 900, "description": 200, "callToAction": 30 },
+    "REGISTRATION_FORM": { "headline": 90, "primaryText": 300, "description": 200, "callToAction": 30 }
+  },
+  "negatedClaim": "\\bnot\\s+(?:every|all|each)\\b|\\b(?:not|never|cannot|can't|doesn't|don't|won't|no)\\s+(?:a\\s+|be\\s+|constitute\\s+a\\s+)?(?:guarantee\\w*|assur\\w*|promis\\w*)(?:\\s+(?:that\\s+)?(?:every|all|each|you(?:'ll| will))\\b)?",
+  "claims": [
+    {
+      "code": "NO_ADMISSION_PROMISE",
+      "label": "No promise of admission",
+      "message": "The copy promises admission. Admission decisions are never certain, so this cannot be published.",
+      "recommendation": "Describe what the event offers instead, for example \"Learn how the admissions process works\".",
+      "patterns": [
+        "\\b(?:guarantee\\w*|assured|assure|promise|promises|promised)\\W+(?:\\w+\\W+){0,4}(?:admission\\w*|admit\\w*|accept\\w*|enroll\\w*|enrol|enrolment|offer letter|place in|seat in the|spot in the program|spot in the class)\\b",
+        "\\b(?:admission\\w*|admittance|acceptance|enrollment|enrolment)\\W+(?:\\w+\\W+){0,3}(?:guarantee\\w*|assured|promised)\\b",
+        "\\b100\\s*%\\s+(?:admission|admittance|acceptance)\\b",
+        "\\b(?:automatic|instant|assured|certain)\\s+(?:admission|admittance|acceptance)\\b",
+        "\\bautomatically\\s+(?:admitted|accepted|enrolled)\\b",
+        "\\byou(?:'ll| will)\\s+(?:definitely\\s+|certainly\\s+|automatically\\s+|surely\\s+|be\\s+|get\\s+)*(?:admitted|accepted)\\b",
+        "\\b(?:everyone|every applicant|all applicants)\\s+(?:\\w+\\s+){0,2}(?:admitted|accepted|gets in|get in)\\b",
+        "\\badmission\\s+is\\s+(?:yours|certain)\\b",
+        "\\b(?:admission|admittance|acceptance)\\s+is\\s+(?:a\\s+)?(?:sure thing|done deal|certainty|in the bag)\\b",
+        "\\b(?:be|get|getting)\\s+(?:admitted|accepted)\\s+(?:on the spot|instantly|automatically)\\b",
+        "\\bsecure\\s+your\\s+(?:admission|admittance|acceptance)\\b(?!\\s+(?:ticket|pass))",
+        "\\b(?:admission|admittance|acceptance)\\s+without\\s+(?:any\\s+|a\\s+)?doubt\\b",
+        "\\bget\\s+in\\W+no\\s+questions\\s+asked\\b"
+      ]
+    },
+    {
+      "code": "NO_OUTCOME_GUARANTEE",
+      "label": "No guaranteed outcomes",
+      "message": "The copy guarantees a result such as a job, salary, scholarship or visa.",
+      "recommendation": "Use supportable wording, for example \"Explore career paths\" or \"Hear how graduates used the degree\".",
+      "patterns": [
+        "\\b(?:guarantee\\w*|assured|assure|promise|promises|promised)\\W+(?:\\w+\\W+){0,4}(?:job|jobs|employment|career|careers|salary|salaries|raise|promotion|placement|placements|visa|visas|scholarship|scholarships|success|result|results|outcome|outcomes|roi|income|internship|internships|graduation)\\b",
+        "\\b(?:job|jobs|employment|career|salary|promotion|placement|placements|visa|scholarship|scholarships|success|results|outcomes|roi|income|internship|graduation)\\W+(?:\\w+\\W+){0,2}(?:guarantee\\w*|assured)\\b",
+        "\\b100\\s*%\\s+(?:job|jobs|employment|placement|placements|success|visa|scholarship)\\b",
+        "\\byou(?:'ll| will)\\s+(?:\\w+\\s+){0,2}(?:get|land|earn|receive|secure|win)\\s+(?:\\w+\\s+){0,3}(?:job|promotion|raise|salary|scholarship|visa)\\b",
+        "\\b(?:double|triple)\\s+your\\s+(?:salary|income|earnings|pay)\\b",
+        "\\b(?:every|each|all)\\s+(?:of\\s+our\\s+|our\\s+)?(?:graduates?|students?|alumni|attendees?)\\s+(?:will\\s+)?(?:gets?|lands?|finds?|earns?|receives?|secures?)\\s+(?:(?:a|an|the|their|new|good|great|better|dream|full|time|high|paying|paid)\\s+){0,4}(?:jobs?|promotions?|raises?|scholarships?|visas?)\\b(?!\\s+(?:search|plan|market|fair|guide|advice|support|information|application|interview)\\w*)",
+        "\\b(?:get|be)\\s+hired\\s+(?:within|immediately|right\\s+after|before\\s+you\\s+graduate|in\\s+(?:just\\s+|under\\s+)?\\d+)\\b",
+        "\\b(?:graduate|leave|finish)\\s+with\\s+an?\\s+(?:\\w+\\s+){0,2}(?:salary|job|promotion)\\b(?!\\s+(?:search|plan|market|fair|guide|advice|support|information|application|interview)\\w*)",
+        "\\bearn\\s+(?:a\\s+)?(?:six|seven)\\s+figures?\\b"
+      ]
+    }
+  ],
+  "cautions": [
+    {
+      "code": "ABSOLUTE_WORDING",
+      "label": "Measured wording",
+      "message": "The copy uses absolute wording that reviewers often question.",
+      "recommendation": "Replace words such as \"guaranteed\", \"best\" or \"risk-free\" with a specific, provable detail.",
+      "patterns": [ "\\bguarantee\\w*\\b", "\\brisk[ -]free\\b", "\\b(?:best|number one|no\\. ?1|#1)\\s+(?:university|program|mba|school|degree)\\b" ]
+    }
+  ],
+  "form": {
+    "consentKey": "emailConsent",
+    "emailKey": "email",
+    "supportedTypes": [ "TEXT", "EMAIL", "PHONE", "CHECKBOX" ]
+  }
+}

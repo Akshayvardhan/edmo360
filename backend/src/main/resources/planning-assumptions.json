@@ -1,0 +1,87 @@
+{
+  "minimumShare": 0.05,
+  "concentrationThreshold": 0.5,
+  "budgetStep": 10,
+  "minimumChannels": 4,
+  "eventCostMultipliers": {
+    "WEBINAR": 1.0,
+    "INFO_SESSION": 1.0,
+    "WORKSHOP": 1.15,
+    "OPEN_HOUSE": 1.3,
+    "CAMPUS_TOUR": 1.4
+  },
+  "channels": [
+    {
+      "channel": "GOOGLE_SEARCH",
+      "costPerRegistration": 22,
+      "maximumShare": 0.4,
+      "minimumBudget": 150,
+      "weights": { "PROFESSIONAL": 0.25, "GRADUATE": 0.25, "UNDERGRADUATE": 0.2 },
+      "costMultipliers": {},
+      "objective": "Capture high-intent demand",
+      "audience": "People searching for {program} programs, admissions requirements and deadlines",
+      "rationale": "Recommended because users searching for {program} programs demonstrate high enrollment intent.",
+      "basis": "Search clicks cost more, but the person has already started looking."
+    },
+    {
+      "channel": "META_ADS",
+      "costPerRegistration": 10,
+      "maximumShare": 0.45,
+      "minimumBudget": 100,
+      "weights": { "PROFESSIONAL": 0.25, "GRADUATE": 0.3, "UNDERGRADUATE": 0.4 },
+      "costMultipliers": { "UNDERGRADUATE": 0.9 },
+      "objective": "Drive registrations at scale",
+      "audience": "{audience}, matched on education and career interests",
+      "rationale": "Recommended for affordable reach: in-feed ads put the {event} in front of {audience} who are not searching yet.",
+      "basis": "Low cost for a free event with a short form, and room to scale."
+    },
+    {
+      "channel": "LINKEDIN_ADS",
+      "costPerRegistration": 38,
+      "maximumShare": 0.4,
+      "minimumBudget": 300,
+      "weights": { "PROFESSIONAL": 0.15, "GRADUATE": 0.1, "UNDERGRADUATE": 0 },
+      "costMultipliers": { "GRADUATE": 1.2 },
+      "objective": "Reach qualified professionals",
+      "audience": "{audience}, filtered by job seniority, function and years of experience",
+      "rationale": "Recommended to reach working professionals and decision-makers using job-based targeting that other channels do not offer.",
+      "basis": "Highest cost per registration, in exchange for precise professional targeting."
+    },
+    {
+      "channel": "RETARGETING",
+      "costPerRegistration": 8,
+      "maximumShare": 0.15,
+      "minimumBudget": 50,
+      "weights": { "PROFESSIONAL": 0.1, "GRADUATE": 0.1, "UNDERGRADUATE": 0.15 },
+      "costMultipliers": {},
+      "objective": "Bring interested visitors back",
+      "audience": "Visitors to the {program} pages in the last 30 days who have not registered",
+      "rationale": "Recommended to bring back people who already viewed {program} pages but left without registering.",
+      "basis": "Warm audience, capped because the pool of recent visitors is small."
+    },
+    {
+      "channel": "EMAIL",
+      "costPerRegistration": 4,
+      "maximumShare": 0.15,
+      "minimumBudget": 0,
+      "weights": { "PROFESSIONAL": 0.15, "GRADUATE": 0.15, "UNDERGRADUATE": 0.15 },
+      "costMultipliers": {},
+      "objective": "Convert existing prospects",
+      "audience": "Opted-in inquiries and past event attendees interested in {program}",
+      "rationale": "Recommended for nurturing existing prospects and converting interested applicants.",
+      "basis": "Cost covers creative and sending. Capped by the size of the opted-in list."
+    },
+    {
+      "channel": "ORGANIC_SOCIAL",
+      "costPerRegistration": 5,
+      "maximumShare": 0.1,
+      "minimumBudget": 0,
+      "weights": { "PROFESSIONAL": 0.1, "GRADUATE": 0.1, "UNDERGRADUATE": 0.1 },
+      "costMultipliers": {},
+      "objective": "Build awareness with followers",
+      "audience": "Followers of Connected University, alumni and current students who can share the event",
+      "rationale": "Recommended to turn followers, alumni and current students into advocates who share the {event}.",
+      "basis": "Cost covers content production. Capped by follower reach."
+    }
+  ]
+}

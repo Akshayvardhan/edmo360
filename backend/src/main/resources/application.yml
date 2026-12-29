@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: edmo360
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:edmo360}${DB_PARAMS:}
+    username: ${DB_USER:edmo360}
+    password: ${DB_PASSWORD:edmo360}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema. Hibernate only checks that it matches.
+    properties:
+      hibernate.default_batch_fetch_size: 50
+  jackson:
+    default-property-inclusion: always
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints.web.exposure.include: health
+
+edmo:
+  institution-zone: America/New_York
+  security:
+    # At least 32 characters. When empty, a random key is created at startup and sessions end on restart.
+    jwt-secret: ${JWT_SECRET:}
+    token-lifetime: 8h
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  llm:
+    # Without a key the app uses the offline template generator.
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
+    model: ${LLM_MODEL:gpt-4o-mini}
+  demo:
+    enabled: ${SEED_DEMO_DATA:true}
+    password: ${DEMO_PASSWORD:Campaign#360}
