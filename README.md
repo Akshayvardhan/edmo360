@@ -1,21 +1,44 @@
 # EDMO 360: Intelligent Campaign Studio
 
-A campaign planner for the marketing team of Connected University, a fictional institution. It turns an event brief into a channel plan with budgets and reasons, drafts the copy, checks it against ad limits and claims rules, and opens the launch only when a person has approved every asset.
+EDMO 360 is a web app that helps a university marketing team plan and launch campaigns for admissions events such as webinars, open houses and info sessions.
 
-**Live demo: https://edmo360.vercel.app** ([source](https://github.com/Akshayvardhan/edmo360))
+**[Live demo](https://edmo360.vercel.app)**
 
-Sign in as the Marketing Manager (`priya.nair@example.edu`) or the Admissions Advisor (`daniel.ortiz@example.edu`). The password for both is `Campaign#360`. The API runs on a free plan that sleeps when idle, so the first sign-in can take a minute or so.
+## Overview
+
+Promoting an admissions event means choosing channels, splitting a budget, writing copy for each format and making sure no ad promises something the university cannot guarantee. EDMO 360 brings that work into one guided flow:
+
+**Event brief → Channel plan → Draft creatives → Compliance checks → Human approval → Launch**
+
+- **Explainable plans.** Every recommended channel comes with a budget, an audience, an estimate and a reason.
+- **Ready-to-edit drafts.** The app writes ads, an email, a landing page and a registration form for the event.
+- **Built-in safeguards.** Copy that breaks a length limit or promises admission or a job cannot be approved.
+- **People stay in control.** Nothing launches until a Marketing Manager has approved the plan and every asset.
+- **Full history.** An activity log records who did what and when.
+
+The project was built as an internship assignment for EDMO. Connected University, the institution in the demo, is fictional.
+
+## Demo accounts
+
+| Role | Email | Password | Access |
+|---|---|---|---|
+| Marketing Manager | `priya.nair@example.edu` | `Campaign#360` | Full campaign workflow |
+| Admissions Advisor | `daniel.ortiz@example.edu` | `Campaign#360` | Upcoming events only, no access to campaigns |
+
+The hosted API sleeps when idle, so the first sign-in can take a minute or so.
 
 > **Launches are simulated.** Nothing is sent to an advertising platform. **Estimates are illustrative** planning values, not forecasts. All data is fictional.
+
+## Screenshots
 
 | Plan | Review |
 |---|---|
 | ![Channel plan](docs/screenshots/plan.png) | ![Compliance checks](docs/screenshots/creative.png) |
 | ![Overview](docs/screenshots/overview.png) | ![Launch center](docs/screenshots/launch.png) |
 
-## Run it
+## Running locally
 
-With Docker:
+The quickest way is Docker:
 
 ```bash
 git clone https://github.com/Akshayvardhan/edmo360.git
@@ -23,17 +46,12 @@ cd edmo360
 docker compose up --build
 ```
 
-Open http://localhost:3000.
-
-| Role | Email | Password |
-|---|---|---|
-| Marketing Manager | `priya.nair@example.edu` | `Campaign#360` |
-| Admissions Advisor | `daniel.ortiz@example.edu` | `Campaign#360` |
+The app is then available at http://localhost:3000, with the same demo accounts.
 
 <details>
 <summary>Without Docker</summary>
 
-You need Java 17+, Maven 3.9, Node 22 and PostgreSQL 14+.
+Requires Java 17+, Maven 3.9, Node 22 and PostgreSQL 14+.
 
 ```bash
 psql -U postgres -c "CREATE ROLE edmo360 LOGIN PASSWORD 'edmo360'" -c "CREATE DATABASE edmo360 OWNER edmo360"
@@ -42,10 +60,10 @@ cd frontend && npm ci && npm run dev     # second terminal, http://localhost:517
 ```
 </details>
 
-## What it does
+## How it works
 
 1. **Brief.** A three-step form with validation in the browser and on the server.
-2. **Plan.** 4 to 6 recommended channels, each with an audience, an objective, a reason, an editable budget and an estimate. Totals move while you type. *Optimize allocation* shows a before and after comparison with a reason per channel, and changes nothing until you apply it.
+2. **Plan.** 4 to 6 recommended channels, each with an audience, an objective, a reason, an editable budget and an estimate. Totals update as budgets are edited. *Optimize allocation* shows a before and after comparison with a reason per channel, and changes nothing until it is applied.
 3. **Plan approval.** Blocked if the plan is over budget or empty. Approval locks the plan and drafts the assets. Reopening it withdraws the approval.
 4. **Creative.** One ad per channel, a landing page and a registration form. Each can be edited, regenerated, previewed and approved. Changing an approved asset withdraws its approval.
 5. **Launch.** A readiness checklist, a preview of every asset, and a confirmation. The result lists what went live.
@@ -113,7 +131,7 @@ All numbers live in [`planning-assumptions.json`](backend/src/main/resources/pla
 
 **Optimizer.** Every selected channel gets 5% of the budget. The rest fills the cheapest channel first, up to a ceiling per channel. Estimates are linear in budget, so this order is optimal within the ceilings. The ceilings stand in for diminishing returns: an email list runs out. Money that fits nowhere is reported as unallocated.
 
-**About the costs.** Meta is set at $10 per registration, in line with a [vendor-reported $8 to $12 for webinars](https://www.growthspreeofficial.com/blogs/meta-ads-webinar-promotion-b2b-saas-2026). Search ($22) and LinkedIn ($38) are deliberately lower than published education *lead* costs of about [$77](https://www.webtonic.io/blog/education-coaching-digital-marketing-statistics) and [$64](https://www.webtonic.io/blog/education-coaching-linkedin-ads-statistics), on the assumption that signing up for a free event is a smaller step than an inquiry. Replace them with your own results before real use.
+**About the costs.** Meta is set at $10 per registration, in line with a [vendor-reported $8 to $12 for webinars](https://www.growthspreeofficial.com/blogs/meta-ads-webinar-promotion-b2b-saas-2026). Search ($22) and LinkedIn ($38) are deliberately lower than published education *lead* costs of about [$77](https://www.webtonic.io/blog/education-coaching-digital-marketing-statistics) and [$64](https://www.webtonic.io/blog/education-coaching-linkedin-ads-statistics), on the assumption that signing up for a free event is a smaller step than an inquiry. A real deployment would replace these with the university's own campaign results.
 
 ## Compliance rules
 
@@ -176,27 +194,26 @@ Backend tests cover the calculations, every compliance rule, the generators, rol
 |---|---|---|
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | local values | Database connection |
 | `DB_PARAMS` | empty | For example `?sslmode=require` |
-| `JWT_SECRET` | random per start | Signing key, 32+ characters. Set it in production |
+| `JWT_SECRET` | random per start | Signing key, 32+ characters. Required for a stable production setup |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Address of the frontend |
 | `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` | empty, OpenAI, `gpt-4o-mini` | Optional language model |
 | `SEED_DEMO_DATA`, `DEMO_PASSWORD` | `true`, `Campaign#360` | Sample data and accounts |
 | `VITE_API_BASE_URL` | empty | Backend address, set when the frontend is built |
 | `VITE_SHOW_DEMO_LOGIN` | `true` | Demo accounts on the sign-in page |
 
-## Deploy
+## Deployment
 
-1. **Backend and database on Render.** New > Blueprint, then choose this repository. `render.yaml` creates both.
-2. **Frontend on Vercel.** Import the repository, set the root directory to `frontend` and add `VITE_API_BASE_URL` with the Render address.
-3. Back in Render, set `CORS_ALLOWED_ORIGINS` to the Vercel address.
+The frontend is hosted on Vercel, and the API and PostgreSQL database on Render.
 
-Free backends may sleep when idle, so the first request can be slow.
+- **Render:** [`render.yaml`](render.yaml) is a Blueprint that creates the API and the database. `CORS_ALLOWED_ORIGINS` holds the Vercel address.
+- **Vercel:** the root directory is `frontend`, and `VITE_API_BASE_URL` holds the Render address.
 
 ## Key decisions
 
 - **Rules, not AI, decide the plan.** A budget has to be explainable and repeatable. AI only writes drafts.
 - **One response shape.** Every campaign action returns the full campaign, so the interface never guesses new state.
 - **Failing copy can be saved but not approved.** People need to save unfinished work.
-- **No "approve all" button.** Each asset deserves a look.
+- **No "approve all" button.** Each asset is reviewed on its own.
 - **Falling short of the goal warns, going over budget blocks.** The first is a judgment call, the second is not.
 
 ## Known limitations
@@ -207,10 +224,17 @@ Free backends may sleep when idle, so the first request can be slow.
 - Sign-in has no rate limit or password reset. Copy and dates are US English and Eastern Time.
 - The campaign list and dashboard load every campaign, which suits dozens, not thousands.
 
-## Next
+## Future improvements
 
-A chat panel that runs the same flow from plain language with a confirm button before each approval, separate creator and approver roles, actual results next to estimates, and assumptions that can be edited in the app.
+Planned next steps are a chat panel that runs the same flow from plain language with a confirm button before each approval, separate creator and approver roles, actual results next to estimates, and assumptions that can be edited in the app.
 
 ## Use of AI tools
 
-I built this with Claude (Anthropic). I supplied the assignment and a detailed product and technical specification. Claude wrote most of the code, tests and documentation.
+I built this project with Claude (Anthropic) as a coding assistant, and Claude wrote most of the code, tests and documentation.
+
+- **Direction.** I supplied the assignment and a detailed product and technical specification for Claude to build from.
+- **Checking the result.** I ran the app, hit a sign-in failure in the Docker setup, and had it traced to a proxy header and fixed. I then had the project audited against the assignment brief.
+- **Improvements from that audit.** Probing the claims checker with new phrasings showed that some promises, such as "Every graduate lands a job", could get through. The rules were extended, and 18 example sentences were added to the shared tests. Landing page regeneration was also improved.
+- **Release.** I set up the Render and Vercel deployments. The full flow, from brief to launch, was then tested on the live site with an AI-run browser script.
+
+The app itself does not depend on AI. Templates write the drafts by default, a language model is optional, and a person approves every asset.
