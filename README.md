@@ -2,6 +2,10 @@
 
 A campaign planner for the marketing team of Connected University, a fictional institution. It turns an event brief into a channel plan with budgets and reasons, drafts the copy, checks it against ad limits and claims rules, and opens the launch only when a person has approved every asset.
 
+**Live demo: https://edmo360.vercel.app** ([source](https://github.com/Akshayvardhan/edmo360))
+
+Sign in as the Marketing Manager (`priya.nair@example.edu`) or the Admissions Advisor (`daniel.ortiz@example.edu`). The password for both is `Campaign#360`. The API runs on a free plan that sleeps when idle, so the first sign-in can take a minute or so.
+
 > **Launches are simulated.** Nothing is sent to an advertising platform. **Estimates are illustrative** planning values, not forecasts. All data is fictional.
 
 | Plan | Review |
